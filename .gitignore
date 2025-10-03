@@ -1,0 +1,16 @@
+# Binaries
+*.o
+*.out
+*.exe
+
+# Parser/Lexer generated files
+misc/bison/parser.tab.*
+misc/flex/lex.yy.*
+
+# Dumps
+*.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp

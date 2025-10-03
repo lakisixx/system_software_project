@@ -1,0 +1,1561 @@
+Nonterminals useless in grammar
+
+    data_operand
+
+
+Rules useless in grammar
+
+   67 data_operand: DOLLAR NUMBER
+   68             | DOLLAR IDENT
+   69             | NUMBER
+   70             | IDENT
+   71             | T_REG
+   72             | LBRACK T_REG RBRACK
+   73             | LBRACK T_REG PLUS NUMBER RBRACK
+   74             | LBRACK T_REG PLUS IDENT RBRACK
+
+
+Rules useless in parser due to conflicts
+
+    9 opt_label: label_def
+
+
+State 9 conflicts: 34 shift/reduce
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: lines
+
+    2 lines: %empty
+    3      | lines line
+
+    4 line: opt_label stmt EOL
+    5     | label_def stmt EOL
+    6     | label_only EOL
+    7     | EOL
+
+    8 opt_label: %empty
+    9          | label_def
+
+   10 label_only: label_def
+
+   11 label_def: IDENT COLON
+
+   12 stmt: directive
+   13     | instruction
+
+   14 directive: T_GLOBAL global_list
+   15          | T_EXTERN extern_list
+   16          | T_SECTION IDENT
+   17          | T_WORD init_list
+   18          | T_SKIP NUMBER
+   19          | T_ASCII STRING
+   20          | T_EQU IDENT COMMA expr
+   21          | T_END
+
+   22 global_list: IDENT
+   23            | global_list COMMA IDENT
+
+   24 extern_list: IDENT
+   25            | extern_list COMMA IDENT
+
+   26 init_list: init_item
+   27          | init_list COMMA init_item
+
+   28 init_item: NUMBER
+   29          | IDENT
+
+   30 instruction: T_HALT
+   31            | T_INT
+   32            | T_IRET
+   33            | T_RET
+   34            | T_CALL branch_operand
+   35            | T_JMP branch_operand
+   36            | T_BEQ T_REG COMMA T_REG COMMA branch_operand
+   37            | T_BNE T_REG COMMA T_REG COMMA branch_operand
+   38            | T_BGT T_REG COMMA T_REG COMMA branch_operand
+   39            | T_PUSH T_REG
+   40            | T_POP T_REG
+   41            | T_XCHG T_REG COMMA T_REG
+   42            | T_ADD T_REG COMMA T_REG
+   43            | T_SUB T_REG COMMA T_REG
+   44            | T_MUL T_REG COMMA T_REG
+   45            | T_DIV T_REG COMMA T_REG
+   46            | T_NOT T_REG
+   47            | T_AND T_REG COMMA T_REG
+   48            | T_OR T_REG COMMA T_REG
+   49            | T_XOR T_REG COMMA T_REG
+   50            | T_SHL T_REG COMMA T_REG
+   51            | T_SHR T_REG COMMA T_REG
+   52            | T_LD DOLLAR NUMBER COMMA T_REG
+   53            | T_ST T_REG COMMA LBRACK T_REG RBRACK
+   54            | T_ST T_REG COMMA LBRACK T_REG PLUS NUMBER RBRACK
+   55            | T_CSRRD T_CSR COMMA T_REG
+   56            | T_CSRWR T_REG COMMA T_CSR
+
+   57 branch_operand: NUMBER
+   58               | IDENT
+
+   59 expr: NUMBER
+   60     | IDENT
+   61     | LPAREN expr RPAREN
+   62     | expr PLUS expr
+   63     | expr MINUS expr
+   64     | expr '*' expr
+   65     | expr '/' expr
+   66     | MINUS expr
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '*' (42) 64
+    '/' (47) 65
+    error (256)
+    IDENT <str> (258) 11 16 20 22 23 24 25 29 58 60
+    NUMBER <num> (259) 18 28 52 54 57 59
+    STRING <str> (260) 19
+    COLON (261) 11
+    COMMA (262) 20 23 25 27 36 37 38 41 42 43 44 45 47 48 49 50 51 52 53 54 55 56
+    LBRACK (263) 53 54
+    RBRACK (264) 53 54
+    PLUS (265) 54 62
+    MINUS (266) 63 66
+    DOLLAR (267) 52
+    LPAREN (268) 61
+    RPAREN (269) 61
+    EOL (270) 4 5 6 7
+    T_GLOBAL (271) 14
+    T_EXTERN (272) 15
+    T_SECTION (273) 16
+    T_WORD (274) 17
+    T_SKIP (275) 18
+    T_ASCII (276) 19
+    T_EQU (277) 20
+    T_END (278) 21
+    T_HALT (279) 30
+    T_INT (280) 31
+    T_IRET (281) 32
+    T_CALL (282) 34
+    T_RET (283) 33
+    T_JMP (284) 35
+    T_BEQ (285) 36
+    T_BNE (286) 37
+    T_BGT (287) 38
+    T_PUSH (288) 39
+    T_POP (289) 40
+    T_XCHG (290) 41
+    T_ADD (291) 42
+    T_SUB (292) 43
+    T_MUL (293) 44
+    T_DIV (294) 45
+    T_NOT (295) 46
+    T_AND (296) 47
+    T_OR (297) 48
+    T_XOR (298) 49
+    T_SHL (299) 50
+    T_SHR (300) 51
+    T_LD (301) 52
+    T_ST (302) 53 54
+    T_CSRRD (303) 55
+    T_CSRWR (304) 56
+    T_REG <num> (305) 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56
+    T_CSR <num> (306) 55 56
+    UMINUS (307)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (55)
+        on left: 0
+    program (56)
+        on left: 1
+        on right: 0
+    lines (57)
+        on left: 2 3
+        on right: 1 3
+    line (58)
+        on left: 4 5 6 7
+        on right: 3
+    opt_label (59)
+        on left: 8 9
+        on right: 4
+    label_only (60)
+        on left: 10
+        on right: 6
+    label_def (61)
+        on left: 11
+        on right: 5 9 10
+    stmt (62)
+        on left: 12 13
+        on right: 4 5
+    directive (63)
+        on left: 14 15 16 17 18 19 20 21
+        on right: 12
+    global_list (64)
+        on left: 22 23
+        on right: 14 23
+    extern_list (65)
+        on left: 24 25
+        on right: 15 25
+    init_list (66)
+        on left: 26 27
+        on right: 17 27
+    init_item (67)
+        on left: 28 29
+        on right: 26 27
+    instruction (68)
+        on left: 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56
+        on right: 13
+    branch_operand (69)
+        on left: 57 58
+        on right: 34 35 36 37 38
+    expr <num> (70)
+        on left: 59 60 61 62 63 64 65 66
+        on right: 20 61 62 63 64 65 66
+
+
+State 0
+
+    0 $accept: . program $end
+
+    $default  reduce using rule 2 (lines)
+
+    program  go to state 1
+    lines    go to state 2
+
+
+State 1
+
+    0 $accept: program . $end
+
+    $end  shift, and go to state 3
+
+
+State 2
+
+    1 program: lines .
+    3 lines: lines . line
+
+    IDENT  shift, and go to state 4
+    EOL    shift, and go to state 5
+
+    $end      reduce using rule 1 (program)
+    $default  reduce using rule 8 (opt_label)
+
+    line        go to state 6
+    opt_label   go to state 7
+    label_only  go to state 8
+    label_def   go to state 9
+
+
+State 3
+
+    0 $accept: program $end .
+
+    $default  accept
+
+
+State 4
+
+   11 label_def: IDENT . COLON
+
+    COLON  shift, and go to state 10
+
+
+State 5
+
+    7 line: EOL .
+
+    $default  reduce using rule 7 (line)
+
+
+State 6
+
+    3 lines: lines line .
+
+    $default  reduce using rule 3 (lines)
+
+
+State 7
+
+    4 line: opt_label . stmt EOL
+
+    T_GLOBAL   shift, and go to state 11
+    T_EXTERN   shift, and go to state 12
+    T_SECTION  shift, and go to state 13
+    T_WORD     shift, and go to state 14
+    T_SKIP     shift, and go to state 15
+    T_ASCII    shift, and go to state 16
+    T_EQU      shift, and go to state 17
+    T_END      shift, and go to state 18
+    T_HALT     shift, and go to state 19
+    T_INT      shift, and go to state 20
+    T_IRET     shift, and go to state 21
+    T_CALL     shift, and go to state 22
+    T_RET      shift, and go to state 23
+    T_JMP      shift, and go to state 24
+    T_BEQ      shift, and go to state 25
+    T_BNE      shift, and go to state 26
+    T_BGT      shift, and go to state 27
+    T_PUSH     shift, and go to state 28
+    T_POP      shift, and go to state 29
+    T_XCHG     shift, and go to state 30
+    T_ADD      shift, and go to state 31
+    T_SUB      shift, and go to state 32
+    T_MUL      shift, and go to state 33
+    T_DIV      shift, and go to state 34
+    T_NOT      shift, and go to state 35
+    T_AND      shift, and go to state 36
+    T_OR       shift, and go to state 37
+    T_XOR      shift, and go to state 38
+    T_SHL      shift, and go to state 39
+    T_SHR      shift, and go to state 40
+    T_LD       shift, and go to state 41
+    T_ST       shift, and go to state 42
+    T_CSRRD    shift, and go to state 43
+    T_CSRWR    shift, and go to state 44
+
+    stmt         go to state 45
+    directive    go to state 46
+    instruction  go to state 47
+
+
+State 8
+
+    6 line: label_only . EOL
+
+    EOL  shift, and go to state 48
+
+
+State 9
+
+    5 line: label_def . stmt EOL
+    9 opt_label: label_def .
+   10 label_only: label_def .
+
+    T_GLOBAL   shift, and go to state 11
+    T_EXTERN   shift, and go to state 12
+    T_SECTION  shift, and go to state 13
+    T_WORD     shift, and go to state 14
+    T_SKIP     shift, and go to state 15
+    T_ASCII    shift, and go to state 16
+    T_EQU      shift, and go to state 17
+    T_END      shift, and go to state 18
+    T_HALT     shift, and go to state 19
+    T_INT      shift, and go to state 20
+    T_IRET     shift, and go to state 21
+    T_CALL     shift, and go to state 22
+    T_RET      shift, and go to state 23
+    T_JMP      shift, and go to state 24
+    T_BEQ      shift, and go to state 25
+    T_BNE      shift, and go to state 26
+    T_BGT      shift, and go to state 27
+    T_PUSH     shift, and go to state 28
+    T_POP      shift, and go to state 29
+    T_XCHG     shift, and go to state 30
+    T_ADD      shift, and go to state 31
+    T_SUB      shift, and go to state 32
+    T_MUL      shift, and go to state 33
+    T_DIV      shift, and go to state 34
+    T_NOT      shift, and go to state 35
+    T_AND      shift, and go to state 36
+    T_OR       shift, and go to state 37
+    T_XOR      shift, and go to state 38
+    T_SHL      shift, and go to state 39
+    T_SHR      shift, and go to state 40
+    T_LD       shift, and go to state 41
+    T_ST       shift, and go to state 42
+    T_CSRRD    shift, and go to state 43
+    T_CSRWR    shift, and go to state 44
+
+    T_GLOBAL   [reduce using rule 9 (opt_label)]
+    T_EXTERN   [reduce using rule 9 (opt_label)]
+    T_SECTION  [reduce using rule 9 (opt_label)]
+    T_WORD     [reduce using rule 9 (opt_label)]
+    T_SKIP     [reduce using rule 9 (opt_label)]
+    T_ASCII    [reduce using rule 9 (opt_label)]
+    T_EQU      [reduce using rule 9 (opt_label)]
+    T_END      [reduce using rule 9 (opt_label)]
+    T_HALT     [reduce using rule 9 (opt_label)]
+    T_INT      [reduce using rule 9 (opt_label)]
+    T_IRET     [reduce using rule 9 (opt_label)]
+    T_CALL     [reduce using rule 9 (opt_label)]
+    T_RET      [reduce using rule 9 (opt_label)]
+    T_JMP      [reduce using rule 9 (opt_label)]
+    T_BEQ      [reduce using rule 9 (opt_label)]
+    T_BNE      [reduce using rule 9 (opt_label)]
+    T_BGT      [reduce using rule 9 (opt_label)]
+    T_PUSH     [reduce using rule 9 (opt_label)]
+    T_POP      [reduce using rule 9 (opt_label)]
+    T_XCHG     [reduce using rule 9 (opt_label)]
+    T_ADD      [reduce using rule 9 (opt_label)]
+    T_SUB      [reduce using rule 9 (opt_label)]
+    T_MUL      [reduce using rule 9 (opt_label)]
+    T_DIV      [reduce using rule 9 (opt_label)]
+    T_NOT      [reduce using rule 9 (opt_label)]
+    T_AND      [reduce using rule 9 (opt_label)]
+    T_OR       [reduce using rule 9 (opt_label)]
+    T_XOR      [reduce using rule 9 (opt_label)]
+    T_SHL      [reduce using rule 9 (opt_label)]
+    T_SHR      [reduce using rule 9 (opt_label)]
+    T_LD       [reduce using rule 9 (opt_label)]
+    T_ST       [reduce using rule 9 (opt_label)]
+    T_CSRRD    [reduce using rule 9 (opt_label)]
+    T_CSRWR    [reduce using rule 9 (opt_label)]
+    $default   reduce using rule 10 (label_only)
+
+    stmt         go to state 49
+    directive    go to state 46
+    instruction  go to state 47
+
+
+State 10
+
+   11 label_def: IDENT COLON .
+
+    $default  reduce using rule 11 (label_def)
+
+
+State 11
+
+   14 directive: T_GLOBAL . global_list
+
+    IDENT  shift, and go to state 50
+
+    global_list  go to state 51
+
+
+State 12
+
+   15 directive: T_EXTERN . extern_list
+
+    IDENT  shift, and go to state 52
+
+    extern_list  go to state 53
+
+
+State 13
+
+   16 directive: T_SECTION . IDENT
+
+    IDENT  shift, and go to state 54
+
+
+State 14
+
+   17 directive: T_WORD . init_list
+
+    IDENT   shift, and go to state 55
+    NUMBER  shift, and go to state 56
+
+    init_list  go to state 57
+    init_item  go to state 58
+
+
+State 15
+
+   18 directive: T_SKIP . NUMBER
+
+    NUMBER  shift, and go to state 59
+
+
+State 16
+
+   19 directive: T_ASCII . STRING
+
+    STRING  shift, and go to state 60
+
+
+State 17
+
+   20 directive: T_EQU . IDENT COMMA expr
+
+    IDENT  shift, and go to state 61
+
+
+State 18
+
+   21 directive: T_END .
+
+    $default  reduce using rule 21 (directive)
+
+
+State 19
+
+   30 instruction: T_HALT .
+
+    $default  reduce using rule 30 (instruction)
+
+
+State 20
+
+   31 instruction: T_INT .
+
+    $default  reduce using rule 31 (instruction)
+
+
+State 21
+
+   32 instruction: T_IRET .
+
+    $default  reduce using rule 32 (instruction)
+
+
+State 22
+
+   34 instruction: T_CALL . branch_operand
+
+    IDENT   shift, and go to state 62
+    NUMBER  shift, and go to state 63
+
+    branch_operand  go to state 64
+
+
+State 23
+
+   33 instruction: T_RET .
+
+    $default  reduce using rule 33 (instruction)
+
+
+State 24
+
+   35 instruction: T_JMP . branch_operand
+
+    IDENT   shift, and go to state 62
+    NUMBER  shift, and go to state 63
+
+    branch_operand  go to state 65
+
+
+State 25
+
+   36 instruction: T_BEQ . T_REG COMMA T_REG COMMA branch_operand
+
+    T_REG  shift, and go to state 66
+
+
+State 26
+
+   37 instruction: T_BNE . T_REG COMMA T_REG COMMA branch_operand
+
+    T_REG  shift, and go to state 67
+
+
+State 27
+
+   38 instruction: T_BGT . T_REG COMMA T_REG COMMA branch_operand
+
+    T_REG  shift, and go to state 68
+
+
+State 28
+
+   39 instruction: T_PUSH . T_REG
+
+    T_REG  shift, and go to state 69
+
+
+State 29
+
+   40 instruction: T_POP . T_REG
+
+    T_REG  shift, and go to state 70
+
+
+State 30
+
+   41 instruction: T_XCHG . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 71
+
+
+State 31
+
+   42 instruction: T_ADD . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 72
+
+
+State 32
+
+   43 instruction: T_SUB . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 73
+
+
+State 33
+
+   44 instruction: T_MUL . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 74
+
+
+State 34
+
+   45 instruction: T_DIV . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 75
+
+
+State 35
+
+   46 instruction: T_NOT . T_REG
+
+    T_REG  shift, and go to state 76
+
+
+State 36
+
+   47 instruction: T_AND . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 77
+
+
+State 37
+
+   48 instruction: T_OR . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 78
+
+
+State 38
+
+   49 instruction: T_XOR . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 79
+
+
+State 39
+
+   50 instruction: T_SHL . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 80
+
+
+State 40
+
+   51 instruction: T_SHR . T_REG COMMA T_REG
+
+    T_REG  shift, and go to state 81
+
+
+State 41
+
+   52 instruction: T_LD . DOLLAR NUMBER COMMA T_REG
+
+    DOLLAR  shift, and go to state 82
+
+
+State 42
+
+   53 instruction: T_ST . T_REG COMMA LBRACK T_REG RBRACK
+   54            | T_ST . T_REG COMMA LBRACK T_REG PLUS NUMBER RBRACK
+
+    T_REG  shift, and go to state 83
+
+
+State 43
+
+   55 instruction: T_CSRRD . T_CSR COMMA T_REG
+
+    T_CSR  shift, and go to state 84
+
+
+State 44
+
+   56 instruction: T_CSRWR . T_REG COMMA T_CSR
+
+    T_REG  shift, and go to state 85
+
+
+State 45
+
+    4 line: opt_label stmt . EOL
+
+    EOL  shift, and go to state 86
+
+
+State 46
+
+   12 stmt: directive .
+
+    $default  reduce using rule 12 (stmt)
+
+
+State 47
+
+   13 stmt: instruction .
+
+    $default  reduce using rule 13 (stmt)
+
+
+State 48
+
+    6 line: label_only EOL .
+
+    $default  reduce using rule 6 (line)
+
+
+State 49
+
+    5 line: label_def stmt . EOL
+
+    EOL  shift, and go to state 87
+
+
+State 50
+
+   22 global_list: IDENT .
+
+    $default  reduce using rule 22 (global_list)
+
+
+State 51
+
+   14 directive: T_GLOBAL global_list .
+   23 global_list: global_list . COMMA IDENT
+
+    COMMA  shift, and go to state 88
+
+    $default  reduce using rule 14 (directive)
+
+
+State 52
+
+   24 extern_list: IDENT .
+
+    $default  reduce using rule 24 (extern_list)
+
+
+State 53
+
+   15 directive: T_EXTERN extern_list .
+   25 extern_list: extern_list . COMMA IDENT
+
+    COMMA  shift, and go to state 89
+
+    $default  reduce using rule 15 (directive)
+
+
+State 54
+
+   16 directive: T_SECTION IDENT .
+
+    $default  reduce using rule 16 (directive)
+
+
+State 55
+
+   29 init_item: IDENT .
+
+    $default  reduce using rule 29 (init_item)
+
+
+State 56
+
+   28 init_item: NUMBER .
+
+    $default  reduce using rule 28 (init_item)
+
+
+State 57
+
+   17 directive: T_WORD init_list .
+   27 init_list: init_list . COMMA init_item
+
+    COMMA  shift, and go to state 90
+
+    $default  reduce using rule 17 (directive)
+
+
+State 58
+
+   26 init_list: init_item .
+
+    $default  reduce using rule 26 (init_list)
+
+
+State 59
+
+   18 directive: T_SKIP NUMBER .
+
+    $default  reduce using rule 18 (directive)
+
+
+State 60
+
+   19 directive: T_ASCII STRING .
+
+    $default  reduce using rule 19 (directive)
+
+
+State 61
+
+   20 directive: T_EQU IDENT . COMMA expr
+
+    COMMA  shift, and go to state 91
+
+
+State 62
+
+   58 branch_operand: IDENT .
+
+    $default  reduce using rule 58 (branch_operand)
+
+
+State 63
+
+   57 branch_operand: NUMBER .
+
+    $default  reduce using rule 57 (branch_operand)
+
+
+State 64
+
+   34 instruction: T_CALL branch_operand .
+
+    $default  reduce using rule 34 (instruction)
+
+
+State 65
+
+   35 instruction: T_JMP branch_operand .
+
+    $default  reduce using rule 35 (instruction)
+
+
+State 66
+
+   36 instruction: T_BEQ T_REG . COMMA T_REG COMMA branch_operand
+
+    COMMA  shift, and go to state 92
+
+
+State 67
+
+   37 instruction: T_BNE T_REG . COMMA T_REG COMMA branch_operand
+
+    COMMA  shift, and go to state 93
+
+
+State 68
+
+   38 instruction: T_BGT T_REG . COMMA T_REG COMMA branch_operand
+
+    COMMA  shift, and go to state 94
+
+
+State 69
+
+   39 instruction: T_PUSH T_REG .
+
+    $default  reduce using rule 39 (instruction)
+
+
+State 70
+
+   40 instruction: T_POP T_REG .
+
+    $default  reduce using rule 40 (instruction)
+
+
+State 71
+
+   41 instruction: T_XCHG T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 95
+
+
+State 72
+
+   42 instruction: T_ADD T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 96
+
+
+State 73
+
+   43 instruction: T_SUB T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 97
+
+
+State 74
+
+   44 instruction: T_MUL T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 98
+
+
+State 75
+
+   45 instruction: T_DIV T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 99
+
+
+State 76
+
+   46 instruction: T_NOT T_REG .
+
+    $default  reduce using rule 46 (instruction)
+
+
+State 77
+
+   47 instruction: T_AND T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 100
+
+
+State 78
+
+   48 instruction: T_OR T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 101
+
+
+State 79
+
+   49 instruction: T_XOR T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 102
+
+
+State 80
+
+   50 instruction: T_SHL T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 103
+
+
+State 81
+
+   51 instruction: T_SHR T_REG . COMMA T_REG
+
+    COMMA  shift, and go to state 104
+
+
+State 82
+
+   52 instruction: T_LD DOLLAR . NUMBER COMMA T_REG
+
+    NUMBER  shift, and go to state 105
+
+
+State 83
+
+   53 instruction: T_ST T_REG . COMMA LBRACK T_REG RBRACK
+   54            | T_ST T_REG . COMMA LBRACK T_REG PLUS NUMBER RBRACK
+
+    COMMA  shift, and go to state 106
+
+
+State 84
+
+   55 instruction: T_CSRRD T_CSR . COMMA T_REG
+
+    COMMA  shift, and go to state 107
+
+
+State 85
+
+   56 instruction: T_CSRWR T_REG . COMMA T_CSR
+
+    COMMA  shift, and go to state 108
+
+
+State 86
+
+    4 line: opt_label stmt EOL .
+
+    $default  reduce using rule 4 (line)
+
+
+State 87
+
+    5 line: label_def stmt EOL .
+
+    $default  reduce using rule 5 (line)
+
+
+State 88
+
+   23 global_list: global_list COMMA . IDENT
+
+    IDENT  shift, and go to state 109
+
+
+State 89
+
+   25 extern_list: extern_list COMMA . IDENT
+
+    IDENT  shift, and go to state 110
+
+
+State 90
+
+   27 init_list: init_list COMMA . init_item
+
+    IDENT   shift, and go to state 55
+    NUMBER  shift, and go to state 56
+
+    init_item  go to state 111
+
+
+State 91
+
+   20 directive: T_EQU IDENT COMMA . expr
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 116
+
+
+State 92
+
+   36 instruction: T_BEQ T_REG COMMA . T_REG COMMA branch_operand
+
+    T_REG  shift, and go to state 117
+
+
+State 93
+
+   37 instruction: T_BNE T_REG COMMA . T_REG COMMA branch_operand
+
+    T_REG  shift, and go to state 118
+
+
+State 94
+
+   38 instruction: T_BGT T_REG COMMA . T_REG COMMA branch_operand
+
+    T_REG  shift, and go to state 119
+
+
+State 95
+
+   41 instruction: T_XCHG T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 120
+
+
+State 96
+
+   42 instruction: T_ADD T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 121
+
+
+State 97
+
+   43 instruction: T_SUB T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 122
+
+
+State 98
+
+   44 instruction: T_MUL T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 123
+
+
+State 99
+
+   45 instruction: T_DIV T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 124
+
+
+State 100
+
+   47 instruction: T_AND T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 125
+
+
+State 101
+
+   48 instruction: T_OR T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 126
+
+
+State 102
+
+   49 instruction: T_XOR T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 127
+
+
+State 103
+
+   50 instruction: T_SHL T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 128
+
+
+State 104
+
+   51 instruction: T_SHR T_REG COMMA . T_REG
+
+    T_REG  shift, and go to state 129
+
+
+State 105
+
+   52 instruction: T_LD DOLLAR NUMBER . COMMA T_REG
+
+    COMMA  shift, and go to state 130
+
+
+State 106
+
+   53 instruction: T_ST T_REG COMMA . LBRACK T_REG RBRACK
+   54            | T_ST T_REG COMMA . LBRACK T_REG PLUS NUMBER RBRACK
+
+    LBRACK  shift, and go to state 131
+
+
+State 107
+
+   55 instruction: T_CSRRD T_CSR COMMA . T_REG
+
+    T_REG  shift, and go to state 132
+
+
+State 108
+
+   56 instruction: T_CSRWR T_REG COMMA . T_CSR
+
+    T_CSR  shift, and go to state 133
+
+
+State 109
+
+   23 global_list: global_list COMMA IDENT .
+
+    $default  reduce using rule 23 (global_list)
+
+
+State 110
+
+   25 extern_list: extern_list COMMA IDENT .
+
+    $default  reduce using rule 25 (extern_list)
+
+
+State 111
+
+   27 init_list: init_list COMMA init_item .
+
+    $default  reduce using rule 27 (init_list)
+
+
+State 112
+
+   60 expr: IDENT .
+
+    $default  reduce using rule 60 (expr)
+
+
+State 113
+
+   59 expr: NUMBER .
+
+    $default  reduce using rule 59 (expr)
+
+
+State 114
+
+   66 expr: MINUS . expr
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 134
+
+
+State 115
+
+   61 expr: LPAREN . expr RPAREN
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 135
+
+
+State 116
+
+   20 directive: T_EQU IDENT COMMA expr .
+   62 expr: expr . PLUS expr
+   63     | expr . MINUS expr
+   64     | expr . '*' expr
+   65     | expr . '/' expr
+
+    PLUS   shift, and go to state 136
+    MINUS  shift, and go to state 137
+    '*'    shift, and go to state 138
+    '/'    shift, and go to state 139
+
+    $default  reduce using rule 20 (directive)
+
+
+State 117
+
+   36 instruction: T_BEQ T_REG COMMA T_REG . COMMA branch_operand
+
+    COMMA  shift, and go to state 140
+
+
+State 118
+
+   37 instruction: T_BNE T_REG COMMA T_REG . COMMA branch_operand
+
+    COMMA  shift, and go to state 141
+
+
+State 119
+
+   38 instruction: T_BGT T_REG COMMA T_REG . COMMA branch_operand
+
+    COMMA  shift, and go to state 142
+
+
+State 120
+
+   41 instruction: T_XCHG T_REG COMMA T_REG .
+
+    $default  reduce using rule 41 (instruction)
+
+
+State 121
+
+   42 instruction: T_ADD T_REG COMMA T_REG .
+
+    $default  reduce using rule 42 (instruction)
+
+
+State 122
+
+   43 instruction: T_SUB T_REG COMMA T_REG .
+
+    $default  reduce using rule 43 (instruction)
+
+
+State 123
+
+   44 instruction: T_MUL T_REG COMMA T_REG .
+
+    $default  reduce using rule 44 (instruction)
+
+
+State 124
+
+   45 instruction: T_DIV T_REG COMMA T_REG .
+
+    $default  reduce using rule 45 (instruction)
+
+
+State 125
+
+   47 instruction: T_AND T_REG COMMA T_REG .
+
+    $default  reduce using rule 47 (instruction)
+
+
+State 126
+
+   48 instruction: T_OR T_REG COMMA T_REG .
+
+    $default  reduce using rule 48 (instruction)
+
+
+State 127
+
+   49 instruction: T_XOR T_REG COMMA T_REG .
+
+    $default  reduce using rule 49 (instruction)
+
+
+State 128
+
+   50 instruction: T_SHL T_REG COMMA T_REG .
+
+    $default  reduce using rule 50 (instruction)
+
+
+State 129
+
+   51 instruction: T_SHR T_REG COMMA T_REG .
+
+    $default  reduce using rule 51 (instruction)
+
+
+State 130
+
+   52 instruction: T_LD DOLLAR NUMBER COMMA . T_REG
+
+    T_REG  shift, and go to state 143
+
+
+State 131
+
+   53 instruction: T_ST T_REG COMMA LBRACK . T_REG RBRACK
+   54            | T_ST T_REG COMMA LBRACK . T_REG PLUS NUMBER RBRACK
+
+    T_REG  shift, and go to state 144
+
+
+State 132
+
+   55 instruction: T_CSRRD T_CSR COMMA T_REG .
+
+    $default  reduce using rule 55 (instruction)
+
+
+State 133
+
+   56 instruction: T_CSRWR T_REG COMMA T_CSR .
+
+    $default  reduce using rule 56 (instruction)
+
+
+State 134
+
+   62 expr: expr . PLUS expr
+   63     | expr . MINUS expr
+   64     | expr . '*' expr
+   65     | expr . '/' expr
+   66     | MINUS expr .
+
+    $default  reduce using rule 66 (expr)
+
+
+State 135
+
+   61 expr: LPAREN expr . RPAREN
+   62     | expr . PLUS expr
+   63     | expr . MINUS expr
+   64     | expr . '*' expr
+   65     | expr . '/' expr
+
+    PLUS    shift, and go to state 136
+    MINUS   shift, and go to state 137
+    RPAREN  shift, and go to state 145
+    '*'     shift, and go to state 138
+    '/'     shift, and go to state 139
+
+
+State 136
+
+   62 expr: expr PLUS . expr
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 146
+
+
+State 137
+
+   63 expr: expr MINUS . expr
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 147
+
+
+State 138
+
+   64 expr: expr '*' . expr
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 148
+
+
+State 139
+
+   65 expr: expr '/' . expr
+
+    IDENT   shift, and go to state 112
+    NUMBER  shift, and go to state 113
+    MINUS   shift, and go to state 114
+    LPAREN  shift, and go to state 115
+
+    expr  go to state 149
+
+
+State 140
+
+   36 instruction: T_BEQ T_REG COMMA T_REG COMMA . branch_operand
+
+    IDENT   shift, and go to state 62
+    NUMBER  shift, and go to state 63
+
+    branch_operand  go to state 150
+
+
+State 141
+
+   37 instruction: T_BNE T_REG COMMA T_REG COMMA . branch_operand
+
+    IDENT   shift, and go to state 62
+    NUMBER  shift, and go to state 63
+
+    branch_operand  go to state 151
+
+
+State 142
+
+   38 instruction: T_BGT T_REG COMMA T_REG COMMA . branch_operand
+
+    IDENT   shift, and go to state 62
+    NUMBER  shift, and go to state 63
+
+    branch_operand  go to state 152
+
+
+State 143
+
+   52 instruction: T_LD DOLLAR NUMBER COMMA T_REG .
+
+    $default  reduce using rule 52 (instruction)
+
+
+State 144
+
+   53 instruction: T_ST T_REG COMMA LBRACK T_REG . RBRACK
+   54            | T_ST T_REG COMMA LBRACK T_REG . PLUS NUMBER RBRACK
+
+    RBRACK  shift, and go to state 153
+    PLUS    shift, and go to state 154
+
+
+State 145
+
+   61 expr: LPAREN expr RPAREN .
+
+    $default  reduce using rule 61 (expr)
+
+
+State 146
+
+   62 expr: expr . PLUS expr
+   62     | expr PLUS expr .
+   63     | expr . MINUS expr
+   64     | expr . '*' expr
+   65     | expr . '/' expr
+
+    '*'  shift, and go to state 138
+    '/'  shift, and go to state 139
+
+    $default  reduce using rule 62 (expr)
+
+
+State 147
+
+   62 expr: expr . PLUS expr
+   63     | expr . MINUS expr
+   63     | expr MINUS expr .
+   64     | expr . '*' expr
+   65     | expr . '/' expr
+
+    '*'  shift, and go to state 138
+    '/'  shift, and go to state 139
+
+    $default  reduce using rule 63 (expr)
+
+
+State 148
+
+   62 expr: expr . PLUS expr
+   63     | expr . MINUS expr
+   64     | expr . '*' expr
+   64     | expr '*' expr .
+   65     | expr . '/' expr
+
+    $default  reduce using rule 64 (expr)
+
+
+State 149
+
+   62 expr: expr . PLUS expr
+   63     | expr . MINUS expr
+   64     | expr . '*' expr
+   65     | expr . '/' expr
+   65     | expr '/' expr .
+
+    $default  reduce using rule 65 (expr)
+
+
+State 150
+
+   36 instruction: T_BEQ T_REG COMMA T_REG COMMA branch_operand .
+
+    $default  reduce using rule 36 (instruction)
+
+
+State 151
+
+   37 instruction: T_BNE T_REG COMMA T_REG COMMA branch_operand .
+
+    $default  reduce using rule 37 (instruction)
+
+
+State 152
+
+   38 instruction: T_BGT T_REG COMMA T_REG COMMA branch_operand .
+
+    $default  reduce using rule 38 (instruction)
+
+
+State 153
+
+   53 instruction: T_ST T_REG COMMA LBRACK T_REG RBRACK .
+
+    $default  reduce using rule 53 (instruction)
+
+
+State 154
+
+   54 instruction: T_ST T_REG COMMA LBRACK T_REG PLUS . NUMBER RBRACK
+
+    NUMBER  shift, and go to state 155
+
+
+State 155
+
+   54 instruction: T_ST T_REG COMMA LBRACK T_REG PLUS NUMBER . RBRACK
+
+    RBRACK  shift, and go to state 156
+
+
+State 156
+
+   54 instruction: T_ST T_REG COMMA LBRACK T_REG PLUS NUMBER RBRACK .
+
+    $default  reduce using rule 54 (instruction)
