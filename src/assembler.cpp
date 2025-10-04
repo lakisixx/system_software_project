@@ -183,7 +183,6 @@ void Assembler::defineEquRel(const std::string& name,
                              const std::string& plusSym,
                              const std::string& minusSym,
                              int32_t addend){
-    // create symbol entry now; value resolved at end()
     Symbol& sym = symtab[name];
     sym.name = name;
     sym.section = "";
@@ -193,7 +192,6 @@ void Assembler::defineEquRel(const std::string& name,
     pendingEqus.push_back(EquRel{name, plusSym, minusSym, addend});
 }
 
-// new
 void Assembler::resolvePendingEqus(){
     for(const auto& e : pendingEqus){
         const Symbol* ps = lookupSymbol(e.plusSym);

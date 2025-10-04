@@ -9,7 +9,6 @@
 #include <sstream>
 #include <string>
 
-/* ============================ helpers ============================ */
 
 static inline uint8_t hex_to_byte(const std::string& s){
     return static_cast<uint8_t>(std::stoul(s, nullptr, 16));
@@ -20,7 +19,6 @@ static inline int32_t signext12(uint32_t x) {
     return (x & 0x800u) ? static_cast<int32_t>(x | 0xFFFFF000u) : static_cast<int32_t>(x);
 }
 
-/* ============================ Memory ============================ */
 
 uint8_t Memory::read8(uint32_t addr) const {
     if (addr == TERM_IN)  return term_in;
@@ -92,16 +90,14 @@ void Memory::load_hex_file(const std::string& path) {
     }
 }
 
-/* ============================ CPU ============================ */
 
 void CPU::reset() {
     std::memset(gpr, 0, sizeof(gpr));
-    std::memset(csr, 0, sizeof(csr));      // csr[0]=cause, csr[1]=status, csr[2]=handler
-    gpr[15] = 0x40000000u;                 // PC
-    gpr[14] = 0x40010000u;                 // SP (program may set its own)
+    std::memset(csr, 0, sizeof(csr));
+    gpr[15] = 0x40000000u;
+    gpr[14] = 0x40010000u;
 }
 
-/* ============================ Emulator ============================ */
 
 void Emulator::load_program_hex(const std::string& path) {
     cpu.reset();
@@ -134,8 +130,8 @@ void Emulator::trap_invalid_instruction() {
     uint32_t old_sr  = cpu.csr[1];
     push32(next_pc);
     push32(old_sr);
-    cpu.csr[0]  = 1;                 // cause = invalid instruction
-    cpu.csr[1] |= (1u << 15);        // disable GI while in ISR
+    cpu.csr[0]  = 1;
+    cpu.csr[1] |= (1u << 15);
     cpu.pc()    = cpu.csr[2];
 }
 
@@ -146,7 +142,7 @@ void Emulator::raise_interrupt(uint32_t cause) {
     push32(old_sr);
     push32(next_pc);
     cpu.csr[0]  = cause;
-    cpu.csr[1] |= (1u << 15);        // disable GI while in ISR
+    cpu.csr[1] |= (1u << 15);
     cpu.pc()    = cpu.csr[2];
 }
 
@@ -163,7 +159,7 @@ void Emulator::execute(uint32_t instr) {
             halted = true;
             break;
 
-        case 0x1:  // INT (software)
+        case 0x1:  // INT
             raise_interrupt(4);
             break;
 
@@ -258,7 +254,7 @@ void Emulator::execute(uint32_t instr) {
 
         case 0xB: {
             uint32_t old_pc = pop32(); 
-            uint32_t old_sr = pop32();   // top = sr
+            uint32_t old_sr = pop32();
             cpu.pc()   = old_pc;
             cpu.csr[1] = old_sr;
             break;
